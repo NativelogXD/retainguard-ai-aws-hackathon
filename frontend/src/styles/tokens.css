@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  /* Verified WCAG AA palette tokens (see frontend/DESIGN.md) */
+  --rg-canvas-light: #f5f6fa;
+  --rg-canvas-dark: #0f1221;
+
+  --rg-rail-light: #edeff8;
+  --rg-rail-dark: #14182b;
+
+  --rg-surface-light: #ffffff;
+  --rg-surface-dark: #181c30;
+
+  --rg-subtle-light: #e8ecf6;
+  --rg-subtle-dark: #212640;
+
+  --rg-active-nav-light: #dfe4f7;
+  --rg-active-nav-dark: #262c4d;
+
+  --rg-active-nav-ink-light: #2b3270;
+  --rg-active-nav-ink-dark: #edf0fa;
+
+  --rg-composer-light: rgba(255, 255, 255, 0.84);
+  --rg-composer-dark: rgba(24, 28, 48, 0.86);
+
+  --rg-ink-primary-light: #161a2d;
+  --rg-ink-primary-dark: #edf0fa;
+
+  --rg-ink-secondary-light: #454d6b;
+  --rg-ink-secondary-dark: #b0b8d6;
+
+  --rg-brand-blue-light: #2b4c8c;
+  --rg-brand-blue-dark: #8bb4f8;
+
+  --rg-brand-plum-light: #5b4696;
+  --rg-brand-plum-dark: #beb2fa;
+
+  --rg-accent-light: #4b3f8f;
+  --rg-accent-dark: #a79df6;
+
+  --rg-accent-hover-light: #3c3177;
+  --rg-accent-hover-dark: #bcb4fa;
+
+  --rg-accent-ink-light: #ffffff;
+  --rg-accent-ink-dark: #101322;
+
+  --rg-border-subtle-light: #d4daeb;
+  --rg-border-subtle-dark: #2c3354;
+
+  --rg-border-control-light: #727b9b;
+  --rg-border-control-dark: #7e88b0;
+
+  --rg-border-rail-control-light: #687194;
+  --rg-border-rail-control-dark: #7e88b0;
+
+  --rg-danger-ink-light: #9f243b;
+  --rg-danger-ink-dark: #fca5b5;
+  --rg-danger-bg-light: #fbecef;
+  --rg-danger-bg-dark: #3a1924;
+
+  --rg-warn-ink-light: #7c4708;
+  --rg-warn-ink-dark: #f6cc75;
+  --rg-warn-bg-light: #fef6e4;
+  --rg-warn-bg-dark: #342815;
+
+  --rg-ok-ink-light: #156248;
+  --rg-ok-ink-dark: #7ce0ba;
+  --rg-ok-bg-light: #e7f6f0;
+  --rg-ok-bg-dark: #14332a;
+
+  /* Default (light) semantic tokens */
+  --bg-canvas: var(--rg-canvas-light);
+  --bg-rail: var(--rg-rail-light);
+  --bg-surface: var(--rg-surface-light);
+  --bg-subtle: var(--rg-subtle-light);
+  --bg-active-nav: var(--rg-active-nav-light);
+  --ink-active-nav: var(--rg-active-nav-ink-light);
+  --bg-composer: var(--rg-composer-light);
+  --ink-primary: var(--rg-ink-primary-light);
+  --ink-secondary: var(--rg-ink-secondary-light);
+  --brand-blue: var(--rg-brand-blue-light);
+  --brand-plum: var(--rg-brand-plum-light);
+  --accent: var(--rg-accent-light);
+  --accent-hover: var(--rg-accent-hover-light);
+  --accent-ink: var(--rg-accent-ink-light);
+  --border-subtle: var(--rg-border-subtle-light);
+  --border-control: var(--rg-border-control-light);
+  --border-rail-control: var(--rg-border-rail-control-light);
+  --focus-ring: var(--rg-accent-light);
+  --status-danger-ink: var(--rg-danger-ink-light);
+  --status-danger-bg: var(--rg-danger-bg-light);
+  --status-warn-ink: var(--rg-warn-ink-light);
+  --status-warn-bg: var(--rg-warn-bg-light);
+  --status-ok-ink: var(--rg-ok-ink-light);
+  --status-ok-bg: var(--rg-ok-bg-light);
+
+  --shadow-composer:
+    0 10px 30px rgba(22, 26, 45, 0.09),
+    0 2px 8px rgba(43, 76, 140, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-overlay: 0 16px 40px rgba(15, 18, 33, 0.18);
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Deliberate radius scale (R-11) */
+  --radius-badge: 6px;
+  --radius-control: 10px;
+  --radius-panel: 14px;
+  --radius-composer: 22px;
+
+  /* Layout metrics */
+  --sidebar-width: 268px;
+  --topbar-height: 56px;
+  --chat-max: 740px;
+
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--rg-canvas-light), var(--rg-canvas-dark));
+    --bg-rail: light-dark(var(--rg-rail-light), var(--rg-rail-dark));
+    --bg-surface: light-dark(var(--rg-surface-light), var(--rg-surface-dark));
+    --bg-subtle: light-dark(var(--rg-subtle-light), var(--rg-subtle-dark));
+    --bg-active-nav: light-dark(var(--rg-active-nav-light), var(--rg-active-nav-dark));
+    --ink-active-nav: light-dark(var(--rg-active-nav-ink-light), var(--rg-active-nav-ink-dark));
+    --bg-composer: light-dark(var(--rg-composer-light), var(--rg-composer-dark));
+    --ink-primary: light-dark(var(--rg-ink-primary-light), var(--rg-ink-primary-dark));
+    --ink-secondary: light-dark(var(--rg-ink-secondary-light), var(--rg-ink-secondary-dark));
+    --brand-blue: light-dark(var(--rg-brand-blue-light), var(--rg-brand-blue-dark));
+    --brand-plum: light-dark(var(--rg-brand-plum-light), var(--rg-brand-plum-dark));
+    --accent: light-dark(var(--rg-accent-light), var(--rg-accent-dark));
+    --accent-hover: light-dark(var(--rg-accent-hover-light), var(--rg-accent-hover-dark));
+    --accent-ink: light-dark(var(--rg-accent-ink-light), var(--rg-accent-ink-dark));
+    --border-subtle: light-dark(var(--rg-border-subtle-light), var(--rg-border-subtle-dark));
+    --border-control: light-dark(var(--rg-border-control-light), var(--rg-border-control-dark));
+    --border-rail-control: light-dark(var(--rg-border-rail-control-light), var(--rg-border-rail-control-dark));
+    --focus-ring: light-dark(var(--rg-accent-light), var(--rg-accent-dark));
+    --status-danger-ink: light-dark(var(--rg-danger-ink-light), var(--rg-danger-ink-dark));
+    --status-danger-bg: light-dark(var(--rg-danger-bg-light), var(--rg-danger-bg-dark));
+    --status-warn-ink: light-dark(var(--rg-warn-ink-light), var(--rg-warn-ink-dark));
+    --status-warn-bg: light-dark(var(--rg-warn-bg-light), var(--rg-warn-bg-dark));
+    --status-ok-ink: light-dark(var(--rg-ok-ink-light), var(--rg-ok-ink-dark));
+    --status-ok-bg: light-dark(var(--rg-ok-bg-light), var(--rg-ok-bg-dark));
+    --scrollbar-track: light-dark(#e9ecf6, #131729);
+    --scrollbar-thumb: light-dark(#727b9b, #6f799e);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas: var(--rg-canvas-dark);
+    --bg-rail: var(--rg-rail-dark);
+    --bg-surface: var(--rg-surface-dark);
+    --bg-subtle: var(--rg-subtle-dark);
+    --bg-active-nav: var(--rg-active-nav-dark);
+    --ink-active-nav: var(--rg-active-nav-ink-dark);
+    --bg-composer: var(--rg-composer-dark);
+    --ink-primary: var(--rg-ink-primary-dark);
+    --ink-secondary: var(--rg-ink-secondary-dark);
+    --brand-blue: var(--rg-brand-blue-dark);
+    --brand-plum: var(--rg-brand-plum-dark);
+    --accent: var(--rg-accent-dark);
+    --accent-hover: var(--rg-accent-hover-dark);
+    --accent-ink: var(--rg-accent-ink-dark);
+    --border-subtle: var(--rg-border-subtle-dark);
+    --border-control: var(--rg-border-control-dark);
+    --border-rail-control: var(--rg-border-rail-control-dark);
+    --focus-ring: var(--rg-accent-dark);
+    --status-danger-ink: var(--rg-danger-ink-dark);
+    --status-danger-bg: var(--rg-danger-bg-dark);
+    --status-warn-ink: var(--rg-warn-ink-dark);
+    --status-warn-bg: var(--rg-warn-bg-dark);
+    --status-ok-ink: var(--rg-ok-ink-dark);
+    --status-ok-bg: var(--rg-ok-bg-dark);
+    --shadow-composer:
+      0 14px 36px rgba(4, 6, 14, 0.56),
+      0 2px 10px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(190, 178, 250, 0.14);
+    --shadow-overlay: 0 18px 44px rgba(4, 6, 14, 0.62);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: var(--rg-canvas-dark);
+  --bg-rail: var(--rg-rail-dark);
+  --bg-surface: var(--rg-surface-dark);
+  --bg-subtle: var(--rg-subtle-dark);
+  --bg-active-nav: var(--rg-active-nav-dark);
+  --ink-active-nav: var(--rg-active-nav-ink-dark);
+  --bg-composer: var(--rg-composer-dark);
+  --ink-primary: var(--rg-ink-primary-dark);
+  --ink-secondary: var(--rg-ink-secondary-dark);
+  --brand-blue: var(--rg-brand-blue-dark);
+  --brand-plum: var(--rg-brand-plum-dark);
+  --accent: var(--rg-accent-dark);
+  --accent-hover: var(--rg-accent-hover-dark);
+  --accent-ink: var(--rg-accent-ink-dark);
+  --border-subtle: var(--rg-border-subtle-dark);
+  --border-control: var(--rg-border-control-dark);
+  --border-rail-control: var(--rg-border-rail-control-dark);
+  --focus-ring: var(--rg-accent-dark);
+  --status-danger-ink: var(--rg-danger-ink-dark);
+  --status-danger-bg: var(--rg-danger-bg-dark);
+  --status-warn-ink: var(--rg-warn-ink-dark);
+  --status-warn-bg: var(--rg-warn-bg-dark);
+  --status-ok-ink: var(--rg-ok-ink-dark);
+  --status-ok-bg: var(--rg-ok-bg-dark);
+  --shadow-composer:
+    0 14px 36px rgba(4, 6, 14, 0.56),
+    0 2px 10px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(190, 178, 250, 0.14);
+  --shadow-overlay: 0 18px 44px rgba(4, 6, 14, 0.62);
+}
+
+:root[data-theme="light"] {
+  --bg-canvas: var(--rg-canvas-light);
+  --bg-rail: var(--rg-rail-light);
+  --bg-surface: var(--rg-surface-light);
+  --bg-subtle: var(--rg-subtle-light);
+  --bg-active-nav: var(--rg-active-nav-light);
+  --ink-active-nav: var(--rg-active-nav-ink-light);
+  --bg-composer: var(--rg-composer-light);
+  --ink-primary: var(--rg-ink-primary-light);
+  --ink-secondary: var(--rg-ink-secondary-light);
+  --brand-blue: var(--rg-brand-blue-light);
+  --brand-plum: var(--rg-brand-plum-light);
+  --accent: var(--rg-accent-light);
+  --accent-hover: var(--rg-accent-hover-light);
+  --accent-ink: var(--rg-accent-ink-light);
+  --border-subtle: var(--rg-border-subtle-light);
+  --border-control: var(--rg-border-control-light);
+  --border-rail-control: var(--rg-border-rail-control-light);
+  --focus-ring: var(--rg-accent-light);
+  --status-danger-ink: var(--rg-danger-ink-light);
+  --status-danger-bg: var(--rg-danger-bg-light);
+  --status-warn-ink: var(--rg-warn-ink-light);
+  --status-warn-bg: var(--rg-warn-bg-light);
+  --status-ok-ink: var(--rg-ok-ink-light);
+  --status-ok-bg: var(--rg-ok-bg-light);
+  --shadow-composer:
+    0 10px 30px rgba(22, 26, 45, 0.09),
+    0 2px 8px rgba(43, 76, 140, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-overlay: 0 16px 40px rgba(15, 18, 33, 0.18);
+}
