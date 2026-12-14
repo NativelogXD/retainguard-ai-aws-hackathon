@@ -12,6 +12,7 @@ export interface ApiStackProps extends cdk.StackProps {
   readonly dataStack: DataStack;
   readonly sagemakerEndpointName: string;
   readonly bedrockModelId: string;
+  readonly lambdaCodePath?: string;
 }
 
 /**
@@ -38,12 +39,15 @@ export class ApiStack extends cdk.Stack {
       removalPolicy: cdk.RemovalPolicy.DESTROY,
     });
 
+    const lambdaCodePath =
+      props.lambdaCodePath ?? path.join(__dirname, '..', '..', 'backend', 'dist_lambda');
+
     this.copilotFunction = new lambda.Function(this, 'RetainGuardCopilotFn', {
       functionName: 'RetainGuardCopilotFn',
       runtime: lambda.Runtime.PYTHON_3_12,
       architecture: lambda.Architecture.ARM_64,
       handler: 'src.handlers.lambda_handler',
-      code: lambda.Code.fromAsset(path.join(__dirname, '..', '..', 'backend', 'dist_lambda')),
+      code: lambda.Code.fromAsset(lambdaCodePath),
       memorySize: 1024,
       timeout: cdk.Duration.seconds(60),
       logGroup,
