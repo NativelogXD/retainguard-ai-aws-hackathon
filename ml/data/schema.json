@@ -1,0 +1,40 @@
+{
+  "target_column": "churn",
+  "feature_columns": [
+    "tenure_months",
+    "arr_usd",
+    "usage_drop_pct",
+    "open_tickets",
+    "sla_breaches",
+    "payment_delay_days",
+    "discount_offered_pct",
+    "priority_support_offered",
+    "contract_extension_days"
+  ],
+  "monotone_constraints": [
+    -1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1
+  ],
+  "seed": 42,
+  "splits": {
+    "train": {
+      "rows": 2100,
+      "churn_rate": 0.5967
+    },
+    "val": {
+      "rows": 450,
+      "churn_rate": 0.5978
+    },
+    "test": {
+      "rows": 450,
+      "churn_rate": 0.5956
+    }
+  }
+}

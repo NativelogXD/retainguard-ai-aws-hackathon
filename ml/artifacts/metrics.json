@@ -1,0 +1,122 @@
+{
+  "xgboost_version": "1.7.6",
+  "best_trees": 98,
+  "monotone_constraints": [
+    -1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1
+  ],
+  "cv_5fold_train": {
+    "folds": 5,
+    "best_round_mean": 163.2,
+    "roc_auc_mean": 0.8573,
+    "roc_auc_std": 0.0127,
+    "logloss_mean": 0.4598,
+    "logloss_std": 0.0158
+  },
+  "split_metrics": {
+    "train": {
+      "samples": 2100,
+      "roc_auc": 0.9014,
+      "pr_auc": 0.9303,
+      "log_loss": 0.4225,
+      "brier_score": 0.1331,
+      "accuracy": 0.8238,
+      "precision": 0.8206,
+      "recall": 0.9018,
+      "f1": 0.8593
+    },
+    "val": {
+      "samples": 450,
+      "roc_auc": 0.8556,
+      "pr_auc": 0.8962,
+      "log_loss": 0.472,
+      "brier_score": 0.1539,
+      "accuracy": 0.7822,
+      "precision": 0.7918,
+      "recall": 0.8625,
+      "f1": 0.8256
+    },
+    "test_holdout": {
+      "samples": 450,
+      "roc_auc": 0.8534,
+      "pr_auc": 0.8911,
+      "log_loss": 0.4725,
+      "brier_score": 0.1536,
+      "accuracy": 0.7956,
+      "precision": 0.7973,
+      "recall": 0.8806,
+      "f1": 0.8369
+    }
+  },
+  "overfit_gap_auc": 0.048,
+  "feature_importance_gain_pct": [
+    {
+      "feature": "usage_drop_pct",
+      "gain_pct": 17.08
+    },
+    {
+      "feature": "priority_support_offered",
+      "gain_pct": 16.67
+    },
+    {
+      "feature": "sla_breaches",
+      "gain_pct": 16.01
+    },
+    {
+      "feature": "discount_offered_pct",
+      "gain_pct": 13.46
+    },
+    {
+      "feature": "payment_delay_days",
+      "gain_pct": 10.26
+    },
+    {
+      "feature": "open_tickets",
+      "gain_pct": 9.57
+    },
+    {
+      "feature": "tenure_months",
+      "gain_pct": 7.71
+    },
+    {
+      "feature": "contract_extension_days",
+      "gain_pct": 5.99
+    },
+    {
+      "feature": "arr_usd",
+      "gain_pct": 3.26
+    }
+  ],
+  "counterfactual_sanity_check": [
+    {
+      "scenario": "Base (sin intervencion)",
+      "churn_probability": 0.9575
+    },
+    {
+      "scenario": "Descuento 15%",
+      "churn_probability": 0.9179
+    },
+    {
+      "scenario": "Soporte prioritario (sin descuento)",
+      "churn_probability": 0.8217
+    },
+    {
+      "scenario": "Soporte prioritario + Descuento 15% + Ext 30d",
+      "churn_probability": 0.6615
+    }
+  ],
+  "artifact": {
+    "path": "ml/artifacts/model.tar.gz",
+    "size_bytes": 38612,
+    "model_tar_sha256": "422ddae1c5b9a870b1eb9c8230f188a8a24964108db603d254afc9baf7280546",
+    "schema_sha256": "9d439f6b8d9d5fb74cdd45b51037b3cd511eaeb5cdb7daf8ffef4ed71c8612cd",
+    "roundtrip_verified": true
+  }
+}
