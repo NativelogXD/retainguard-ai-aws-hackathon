@@ -11,6 +11,12 @@ describe('RetainGuard AI CDK Stacks', () => {
   const fixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'retainguard-web-fixture-'));
   fs.writeFileSync(path.join(fixtureDir, 'index.html'), '<!doctype html><html><body>ok</body></html>');
 
+  const lambdaFixtureDir = fs.mkdtempSync(path.join(os.tmpdir(), 'retainguard-lambda-fixture-'));
+  fs.writeFileSync(
+    path.join(lambdaFixtureDir, 'handler.py'),
+    'def lambda_handler(event, context):\n    return {"statusCode": 200}\n'
+  );
+
   const app = new cdk.App();
   cdk.Tags.of(app).add('Project', 'RetainGuardAI');
   const env = { account: '111122223333', region: 'us-east-2' };
@@ -21,6 +27,7 @@ describe('RetainGuard AI CDK Stacks', () => {
     dataStack,
     sagemakerEndpointName: 'retainguard-churn-endpoint',
     bedrockModelId: 'us.amazon.nova-lite-v1:0',
+    lambdaCodePath: lambdaFixtureDir,
   });
   const webStack = new WebStack(app, 'TestWebStack', {
     env,
@@ -34,6 +41,7 @@ describe('RetainGuard AI CDK Stacks', () => {
 
   afterAll(() => {
     fs.rmSync(fixtureDir, { recursive: true, force: true });
+    fs.rmSync(lambdaFixtureDir, { recursive: true, force: true });
   });
 
   test('DataStack creates private S3 web bucket blocking all public access and allowing CloudFront OAC', () => {
