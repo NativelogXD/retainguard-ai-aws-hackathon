@@ -1,0 +1,23 @@
+[project]
+name = "retainguard-backend"
+version = "0.1.0"
+description = "Serverless backend, Strands Agent, deterministic policy verifier, and eval suite for RetainGuard AI."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "boto3>=1.35.0",
+    "botocore[crt]>=1.35.0",
+    "pydantic>=2.9.0",
+    "strands-agents>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["dist_lambda", ".venv", "__pycache__"]
+pythonpath = ["."]
