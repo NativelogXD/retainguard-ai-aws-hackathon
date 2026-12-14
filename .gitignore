@@ -1,0 +1,50 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+backend/dist_lambda/
+backend/eval/last_eval_report.json
+
+# Node / CDK / Frontend builds
+node_modules/
+infra/cdk.out/
+frontend/dist/
+coverage/
+
+# ML binary artifacts (reproducible via ml/training/train_local.py)
+ml/artifacts/model.tar.gz
+ml/artifacts/xgboost-model
+
+# Secrets, credentials & local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+credentials.json
+.aws/
+
+# AI agent instructions, internal scratchpads & local memory (never publish)
+PLAN_DESARROLLO_MERMACERO.md
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
+frontend/DESIGN.md
+frontend/PRODUCT.md
+.gemini/
+.engram/
+.agents/
+.claude/
+.cursor/
+.antislop*/
+odd/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
