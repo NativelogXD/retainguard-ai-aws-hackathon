@@ -1,0 +1,139 @@
+name: CI & Security Verification
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-and-hygiene:
+    name: Security, Secrets & Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret scanning with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Guard against committed agent docs, env files, or local paths
+        run: |
+          set -euo pipefail
+          FORBIDDEN=$(git ls-files | grep -Ei '(^|/)(AGENTS|CLAUDE|GEMINI)\.md$|PLAN_DESARROLLO_MERMACERO\.md|^\.env($|\.)|/\.env($|\.)' | grep -Eiv '\.env\.example$' || true)
+          if [ -n "$FORBIDDEN" ]; then
+            echo "::error::Forbidden internal or secret files tracked in Git:"
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+          echo "Repository hygiene check passed."
+
+      - name: Set up Python 3.12 for Bandit SAST
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Bandit SAST on Python backend & ML code
+        run: |
+          python -m pip install --upgrade pip bandit
+          bandit -r backend/src ml/generador_data ml/training ml/sagemaker_test ml/seeding -ll
+
+      - name: Set up Node 20 for dependency audit
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Audit frontend npm dependencies (high+)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Audit infra npm dependencies (high+)
+        working-directory: infra
+        run: npm audit --omit=dev --audit-level=high
+
+  backend-tests:
+    name: Backend Stage 0 Unit Tests (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install backend dev dependencies
+        working-directory: backend
+        run: uv sync --extra dev
+
+      - name: Run deterministic Stage 0 tests
+        working-directory: backend
+        run: uv run pytest -v tests/test_stage0.py
+
+  infra-cdk-tests:
+    name: AWS CDK Typecheck & Jest Assertions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: infra/package-lock.json
+
+      - name: Install infra dependencies
+        working-directory: infra
+        run: npm ci
+
+      - name: TypeScript typecheck
+        working-directory: infra
+        run: npx tsc --noEmit
+
+      - name: Run CDK Jest test suite
+        working-directory: infra
+        run: npm test
+
+  frontend-build:
+    name: Frontend Typecheck & Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: TypeScript typecheck
+        working-directory: frontend
+        run: npx tsc --noEmit
+
+      - name: Build production SPA bundle
+        working-directory: frontend
+        run: npm run build
